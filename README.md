@@ -1,15 +1,21 @@
 # Repair Prices and Subspace Containment in Linear Codes
 
+*What Determines a Linear Repair Port?*
+
 [Read the working note (PDF)](repair_prices.pdf) · Tavis Rudd · December 2026
 
-We prove two sharp bounds on the information retained by linear repair tables. First we vary the outer relations of a concatenated code and record the minimum number of helpers needed for a repair whose local part is insufficient. Suppose the target is a proper subspace of dimension at least two. Local helpers span it but none has a direction in it. We determine the maximum number of pairs consisting of a target and a set of column directions that give identical prices, up to a common field multiplier. In the second experiment we append one coordinate to each helper. For a known spanning list we determine the exact number of adaptive spanning tests needed to specify a target subspace, even with partial coordinate information. For a varying labelled list and a nonzero target the full second table determines the representation up to linear isomorphism. Over the binary field, eight inequivalent pairs in degree six agree on both tables.
+A linear repair port lists the minimal sets of columns that span a target subspace. We classify the implications among nine observations of a repair system, including implications from combined data and the additional rules over the binary and ternary fields. The full port recovers the column rank of every subset of the labels it uses. The images of differences between repair maps span the space of dependencies on those labels. Even with coefficients and prices, a cutoff one below the ambient dimension can lose a minimal repair. For a proper target of dimension at least two, spanned by local helpers whose nonzero columns lie outside it, we determine the largest ambiguity left by operational prices up to a common field multiplier. We also give the exact adaptive cost of identifying a target by tagged spanning tests on a known list. Eight binary designs in degree six are inequivalent under field multiplication yet agree on all operational prices and all labelled tag assignments.
 
-## Two ways to compare designs
+## Reading guide
 
-* For repair prices, the field multiplication is fixed. On a target of dimension at least two and below the extension degree, the scalar stabilizer gives the exact worst-case ambiguity.
-* For tagged spanning tests, a change of ambient linear coordinates preserves the answers. If the list is supplied, each additional independent target coordinate saves a power of the field size in the optimal adaptive procedure.
+Start with the nine observations in the first section. The implication theorem answers questions about combinations of tables. The final proof lists the maximal collections that can still miss each output.
 
-The final example compares these two notions of equivalence on the same family of one-direction omissions. All proofs are in the text.
+* The visible labels are exactly those used by some minimal repair. Differences of coefficient maps on minimal repairs recover the dependencies there.
+* Attaching other linear systems through the target gives an operational meaning to the subspaces supplied by each selection.
+* Ordinary prices can leave several scalar placements possible. Specifying just one available label per external copy determines all the labelled directions up to a common multiplier.
+* For a fixed spanning list, each additional independent target coordinate saves a power of the field size in the optimal adaptive procedure.
+
+The same family of one-direction omissions compares linear and scalar equivalence. All proofs are in the text.
 
 ## Build
 
