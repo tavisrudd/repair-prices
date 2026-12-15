@@ -1,0 +1,130 @@
+{
+  "content_sha256": "f6cd3f51b6c27d6d8ce36170aa2926d2e2c8413734012bf98f87f500393546ad",
+  "excluded_path_count": 0,
+  "excluded_release_outputs": [],
+  "excluded_symlinks": [],
+  "files": [
+    {
+      "bytes": 108,
+      "mode": "100644",
+      "path": ".gitignore",
+      "role": "export-support",
+      "sha256": "8aec252fe1e8e2a04924eeac30581deea8368b151c9e82d6601a1d6393be8b27",
+      "source_blob": null
+    },
+    {
+      "bytes": 1444,
+      "mode": "100644",
+      "path": ".zenodo.json",
+      "rewrites": [],
+      "role": "verification",
+      "sha256": "a21f2942a73cd65c162f0e6c19b4b14d8b7d358ca7f5ebdd5a43acd7d00f0cdd",
+      "source_blob": "d7b8651774956e3caf1f96e0dc01790898364c52"
+    },
+    {
+      "bytes": 470,
+      "mode": "100644",
+      "path": "LICENSE",
+      "rewrites": [],
+      "role": "support",
+      "sha256": "55bd30dbbfb4a62d77bfd74a183e68ac3fa392c12802e0b56ad02613b9248d7c",
+      "source_blob": "48fe1688b86d4e1feef1d929170e74cc8adff356"
+    },
+    {
+      "bytes": 602,
+      "mode": "100644",
+      "path": "Makefile",
+      "rewrites": [],
+      "role": "support",
+      "sha256": "bd8a2c746882aad3750144b4754477c93c1884f4d954c17d016e0958ac4f1109",
+      "source_blob": "da53ddbcf475f91b0001d72a1b146dbe21902484"
+    },
+    {
+      "bytes": 499,
+      "mode": "100644",
+      "path": "PROVENANCE.md",
+      "role": "provenance",
+      "sha256": "94122e5b90f707e20dd7208a87bfd698fcda87f87898b28899323f3f31cc69c7",
+      "source_blob": null
+    },
+    {
+      "bytes": 2542,
+      "mode": "100644",
+      "path": "README.md",
+      "rewrites": [],
+      "role": "support",
+      "sha256": "00f10a0802c97eb8ff1ee60aa2b6beba299647f55f017c08c3c2ba3e8d134ae7",
+      "source_blob": "982d96b19fabf0cee0c095a22dafc9cc00199712"
+    },
+    {
+      "bytes": 11198,
+      "mode": "100644",
+      "path": "depth.tex",
+      "rewrites": [],
+      "role": "manuscript-source",
+      "sha256": "3f3f09fd7f9e19b197bb086c43cd847797c1baad2d53e8e9e1cd191744ee58ad",
+      "source_blob": "19f628be06cf23a30768d81ec5cf420539192c1c"
+    },
+    {
+      "bytes": 567,
+      "mode": "100644",
+      "path": "flake.lock",
+      "rewrites": [],
+      "role": "support",
+      "sha256": "9ae203c10f2e27ff1a11363a02ac43747d9766f8f17c975b5d825ed480d120cc",
+      "source_blob": "c06115a1e8e270fb2772ce0ef216d75ab95e492f"
+    },
+    {
+      "bytes": 708,
+      "mode": "100644",
+      "path": "flake.nix",
+      "rewrites": [],
+      "role": "support",
+      "sha256": "dafb52c889732a88fc50fdc4d90bf26cb8456c73d135ff142be997d428269d53",
+      "source_blob": "420f67befe40e518d18263b2dbdbb69bdd2bd035"
+    },
+    {
+      "bytes": 11601,
+      "mode": "100644",
+      "path": "lifts.tex",
+      "rewrites": [],
+      "role": "manuscript-source",
+      "sha256": "8c005ff5aca7c52deaf7945cc82b8948b8c3006501d3c3309641aba690a7961c",
+      "source_blob": "aeeffb17286cd7d243b8c3fc60ac0442239f2ead"
+    },
+    {
+      "bytes": 14949,
+      "mode": "100644",
+      "path": "prices.tex",
+      "rewrites": [],
+      "role": "manuscript-source",
+      "sha256": "15b819188325271330eb19e307a6840ea8b81aee0258a5cf284d35b707b10c5e",
+      "source_blob": "54b686234cca1de3df316ebf7e3473768f298995"
+    },
+    {
+      "bytes": 348887,
+      "mode": "100644",
+      "path": "repair_prices.pdf",
+      "rewrites": [],
+      "role": "release-output",
+      "sha256": "14f28133c261d28b16a742de7e6b95ed931e77622ed05ae17edaa137659b747e",
+      "source_blob": "5911b07a42ed890931c020c13e44ed62c90afed6"
+    },
+    {
+      "bytes": 8419,
+      "mode": "100644",
+      "path": "repair_prices.tex",
+      "rewrites": [],
+      "role": "manuscript-source",
+      "sha256": "c5a723881588c35a31f775d76ccda2220ad5467b9094c4d4b794865b0cfe6338",
+      "source_blob": "1663b1564ea2db73754d5bde136dd8a25d749a28"
+    }
+  ],
+  "github": "tavisrudd/repair-prices",
+  "main_sources": [
+    "repair_prices.tex"
+  ],
+  "manifest_self_excluded": true,
+  "repository": "repair-prices",
+  "schema_version": 1
+}
