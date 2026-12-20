@@ -1,181 +1,181 @@
 % Common notation and the nine observations
 \ReaderSymbol{sec:question}{F}
   {Base field}{Finite field}
-  {All spans and dimensions use the field with $q$ elements unless specified.}
-  {Local coefficients and tags belong to this field.}
+  {The finite field $\mathbb F_q$. Dimensions and spans are over $F$ unless another field is named.}
+  {}
   {sec:question}
 \ReaderSymbol{sec:question}{q}
   {Field size}{Prime power}
-  {The number of scalars in the base field.}
-  {The implication rules distinguish sizes two and three.}
-  {thm:order}
+  {The number of elements of $F$, a prime power.}
+  {}
+  {sec:1.1}
 \ReaderSymbol{sec:question}{L}
   {Ambient field}{Field extension}
-  {The extension of degree $k$ is also the vector space containing the columns.}
-  {Outer relations are linear over the extension field.}
+  {The field $\mathbb F_{q^k}$, which is also a vector space of dimension $k$ over $F$. The columns $g_i$ lie in it.}
+  {}
   {sec:question}
 \ReaderSymbol{sec:question}{k}
   {Ambient dimension}{Integer}
-  {The dimension of $L$ over the base field.}
-  {Every minimal repair has at most this many labels.}
+  {The dimension of $L$ over $F$.}
+  {}
   {sec:question}
 \ReaderSymbol{sec:question}{G}
   {Helper list}{Spanning list}
-  {Each label names one column, including any copies of the same vector.}
-  {As a linear map the list sends coordinate vectors to their columns.}
+  {The list $(g_i)_{i\in I}$ of vectors that spans $L$. It is also the linear map $F^I\to L$ that sends the unit vector $e_i$ to $g_i$.}
+  {}
   {sec:question}
 \ReaderSymbol{sec:question}{g_i}
   {Helper column}{Vector}
-  {The vector at position $i$ in the list.}
-  {A repeated column has a separate label.}
+  {The vector of the list $G$ at the label $i$. Different labels may carry the same vector.}
+  {}
   {sec:question}
 \ReaderSymbol{sec:question}{I}
   {Helper labels}{Index set}
-  {The full list has one position per label.}
-  {Ordinary comparisons keep the labels fixed.}
+  {The set of all labels of the list $G$. It is the disjoint union of $J$ and $P$.}
+  {}
   {sec:question}
 \ReaderSymbol{sec:question}{J}
   {Local labels}{Index set}
-  {Only these positions are available locally in the block under repair.}
-  {Nonzero local columns lie outside the target.}
+  {The labels of the local helpers, the only ones that can be used inside the block under repair. Their columns span a space that contains $T$, and no nonzero one lies in $T$.}
+  {}
   {sec:question}
 \ReaderSymbol{sec:question}{P}
   {Protected labels}{Index set}
-  {These positions are excluded from the local purchase.}
-  {An external copy supplies the entire list.}
+  {The labels outside $J$. They cannot be used inside the block under repair, but an external copy of the list contains them. Their columns also span a space that contains $T$.}
+  {}
   {sec:question}
 \ReaderSymbol{sec:question}{T}
   {Target}{Subspace}
-  {A successful repair must supply every vector in this subspace.}
-  {The same helper selection must serve the whole target.}
+  {The subspace of $L$ that a repair must supply. Its dimension $t$ satisfies $2\le t<k$.}
+  {}
   {sec:question}
 \ReaderSymbol{sec:question}{t}
   {Target dimension}{Integer}
-  {The number of independent vectors requested together.}
-  {The main comparison takes $2\le t<k$.}
+  {The dimension of $T$ over $F$, with $2\le t<k$.}
+  {}
   {sec:question}
 \ReaderSymbol{sec:question}{A}
   {Selection}{Set of labels}
-  {Select the positions in this set from the helper list.}
-  {Their span can contain all or only part of the target.}
+  {A set of labels. Its columns are the helpers selected.}
+  {}
   {sec:question}
 \ReaderSymbol{sec:question}{V_A}
   {Selected span}{Subspace}
-  {Span the columns with labels in $A$ over the base field.}
-  {The subscript specifies which labels are selected.}
+  {The span of the columns $g_i$ with $i\in A$.}
+  {}
   {sec:question}
 \ReaderAlias{sec:question}{V_A}{V_J,V_P}
 \ReaderSymbol{sec:question}{r}
   {Rank}{Set function}
-  {The dimension of the selected span.}
-  {Repeated columns do not increase rank.}
+  {$r(A)=\dim V_A$, the rank of the columns with labels in $A$.}
+  {}
   {sec:question}
 \ReaderSymbol{sec:question}{b}
   {Augmented rank}{Set function}
-  {The dimension after adjoining the entire target to the selected span.}
-  {It equals the ordinary rank exactly for a successful selection.}
+  {$b(A)=\dim(V_A+T)$. It equals $r(A)$ exactly when the columns with labels in $A$ span a space that contains $T$.}
+  {}
   {sec:question}
 \ReaderSymbol{sec:question}{\rho}
   {Radius}{Integer}
-  {The bounded port retains minimal repairs of size at most this cutoff.}
-  {The classification assumes a radius of at least two.}
+  {A fixed integer $\rho\ge2$. The bounded port $\mathsf B$ keeps the minimal sets with at most $\rho$ labels.}
+  {}
   {sec:question}
 \ReaderSymbol{sec:question}{[g]}
   {Direction}{Projective point}
-  {A nonzero column determines its line of base field multiples.}
-  {Record zero separately.}
+  {The line $Fg$ spanned by a nonzero vector $g$. A zero column is recorded separately.}
+  {}
   {sec:question}
 \ReaderAlias{sec:question}{[g]}{[g_i]}
 \ReaderSymbol{sec:question}{S}
   {Direction set}{Set of points}
-  {All nonzero directions present in the list, with repetitions removed.}
-  {Only the unlabelled support is recorded.}
+  {The set of directions $[g_i]$ of the nonzero columns. It forgets labels and multiplicities.}
+  {}
   {sec:question}
 \ReaderSymbol{sec:question}{\mathsf B}
   {Bounded port}{Observation}
-  {Keep the minimal repairs up to the radius cutoff.}
-  {The port uses all labels in the full list.}
-  {thm:order}
+  {The inclusion-minimal sets $A$ with $T\subseteq V_A$ that have at most $\rho$ labels.}
+  {}
+  {sec:1.1}
 \ReaderSymbol{sec:question}{\mathsf P}
   {Full port}{Observation}
-  {All inclusion minimal sets of labels whose columns span the target.}
-  {Their union consists of the visible labels.}
-  {thm:order}
+  {All inclusion-minimal sets $A$ of labels with $T\subseteq V_A$.}
+  {}
+  {sec:1.1}
 \ReaderSymbol{sec:question}{\mathsf M}
   {Two ranks}{Observation}
-  {Record the ordinary and augmented ranks for every subset.}
-  {The two numbers determine the dimension of the intersection with the target.}
-  {thm:order}
+  {The two ranks $\dim V_A$ and $\dim(V_A+T)$ for every set $A$ of labels.}
+  {}
+  {sec:1.1}
 \ReaderSymbol{sec:question}{\mathsf H}
   {Intersections}{Observation}
-  {Keep each selected span intersected with the target.}
-  {Compare the whole family under one target isomorphism.}
-  {thm:order}
+  {The subspaces $T\cap V_A$ for every set $A$ of labels, up to one linear isomorphism of $T$ for all of them.}
+  {}
+  {sec:1.1}
 \ReaderSymbol{sec:question}{\mathsf K}
   {Labelled directions}{Observation}
-  {Keep the target and the direction at each label.}
-  {Allow one ambient linear isomorphism and independent column scalings.}
-  {thm:order}
+  {The target $T$ and the direction $[g_i]$ at every label, up to one linear isomorphism of the ambient space.}
+  {}
+  {sec:1.1}
 \ReaderSymbol{sec:question}{\mathsf L}
   {Labelled vectors}{Observation}
-  {Keep the target and each actual column with its scale.}
-  {Compare by one ambient linear isomorphism.}
-  {thm:order}
+  {The target $T$ and the vector $g_i$ at every label, up to one linear isomorphism of the ambient space.}
+  {}
+  {sec:1.1}
 \ReaderSymbol{sec:question}{\mathsf D}
   {Directions up to multiplication}{Observation}
-  {Keep the target and all labelled directions in field coordinates.}
-  {Allow one common nonzero field multiplier.}
-  {thm:order}
+  {The target $T$ and the direction $[g_i]$ at every label, up to one common multiplier in $L^\times$.}
+  {}
+  {sec:1.1}
 \ReaderSymbol{sec:question}{\mathsf S}
   {Unlabelled support}{Observation}
-  {Keep the target and the set of nonzero directions together.}
-  {Allow one common field multiplier and forget multiplicities.}
-  {thm:order}
+  {The pair $(T,S)$ of the target and the set of directions, up to one common multiplier in $L^\times$.}
+  {}
+  {sec:1.1}
 \ReaderSymbol{sec:question}{\mathsf O}
   {Operational table}{Observation}
-  {Record the least operational repair cost for every admissible outer relation space.}
-  {The local helpers used must fail to span the target on their own.}
-  {thm:order}
+  {The operational price $\varepsilon(D)$ for every number $p\ge1$ of external blocks and every $L$-linear space $D\le L^{p+1}$ of outer relations whose projection off coordinate zero is injective.}
+  {}
+  {sec:1.1}
 \ReaderSymbol{sec:question}{p}
   {External blocks}{Positive integer}
-  {The experiment uses this many copies of the full helper list.}
-  {Coordinate zero refers to the local block.}
+  {The number of external copies of the list $G$, at least one.}
+  {}
   {sec:question}
 \ReaderSymbol{sec:question}{D}
   {Outer relations}{Linear subspace}
-  {The space of allowed relation words over the extension field.}
-  {Deleting coordinate zero must be injective on this space.}
+  {An $L$-linear subspace of $L^{p+1}$ such that a word of $D$ is determined by its entries $1,\ldots,p$.}
+  {}
   {sec:question}
 \ReaderSymbol{sec:question}{B}
   {Repair map}{Linear map}
-  {A base field linear map sends target vectors to relation words.}
-  {Each purchased position carries a linear coefficient function.}
-  {sec:question}
+  {An $F$-linear map $B=(B_0,\ldots,B_p)$ from $T$ to $D$. A repair consists of such a map, an expression of $x-B_0(x)$ on the local columns and an expression of each $B_i(x)$, $i\ge1$, on external copy $i$, all linear in $x\in T$.}
+  {}
+  {sec:1.1}
 \ReaderSymbol{sec:question}{B_0}
   {Local coordinate}{Linear map}
-  {Subtract this component of the relation word from the requested vector.}
-  {Local columns must span the residual image.}
+  {The entry of $B$ at coordinate zero. The local columns must express $x-B_0(x)$ for every $x\in T$.}
+  {}
   {sec:question}
 \ReaderSymbol{sec:question}{B_i}
   {External coordinate}{Linear map}
-  {Block $i$ must span the image of this component of the repair map.}
-  {Several requests in one block can share helpers.}
+  {The entry of $B$ at coordinate $i\ge1$. The columns of external copy $i$ must express $B_i(x)$ for every $x\in T$.}
+  {}
   {sec:question}
 \ReaderSymbol{sec:question}{\varepsilon}
   {Operational price}{Minimum cost}
-  {Minimize the number of purchased helpers with insufficient local helpers alone.}
-  {The price is infinite if no such repair exists.}
+  {$\varepsilon(D)$ is the least number of positions used by a repair for $D$ whose local columns in use do not span a space containing $T$. It is infinite if there is no such repair.}
+  {}
   {sec:question}
 \ReaderSymbol{sec:question}{\Gamma}
   {Equation price}{Minimum cost}
-  {At least one external coefficient function must be nonzero.}
-  {Even a dependence in an external copy can qualify.}
+  {$\Gamma(D)$ is the least number of positions used by a repair for $D$ in which at least one external coefficient function is nonzero.}
+  {}
   {sec:question}
 \ReaderSymbol{sec:question}{s}
   {Activation budget}{Integer}
-  {An inactive column may use at most this many active columns.}
-  {At budget at least the ambient dimension all boundary intersections are observable.}
-  {thm:context}
+  {The repair budget, an integer $s\ge1$. A column becomes active when it lies in the span of at most $s$ active columns.}
+  {}
+  {sec:contexts}
 
 % How to reconstruct the visible list
 \ReaderUse{sec:reconstruction}{sec:question}{F}
@@ -195,75 +195,76 @@
 \ReaderUse{sec:reconstruction}{sec:question}{\mathsf H}
 \ReaderSymbol{sec:reconstruction}{I_0}
   {Visible labels}{Set of positions}
-  {Union of all minimal repairs in the full port.}
-  {The other labels span a complementary space.}
-  {eq:visible-split}
+  {The union of all members of $\mathsf P$, that is, the set of labels that occur in some minimal repair.}
+  {}
+  {sec:reconstruction}
 \ReaderSymbol{sec:reconstruction}{G_0}
   {Visible restriction}{Linear map}
-  {Restrict the list to its visible labels.}
-  {The kernel is generated by differences between repair expressions.}
+  {The restriction of $G$ to the labels in $I_0$, as a linear map from $F^{I_0}$.}
+  {}
   {prop:coefficient-port}
 \ReaderSymbol{sec:reconstruction}{B}
   {Chosen basis}{Subset of labels}
-  {Take a basis among the columns of the full list.}
-  {Expressing the target on this basis can leave some rows unused.}
-  {sec:expose}
+  {A set of labels whose columns form a basis of $L$.}
+  {}
+  {sec:reconstruction}
 \ReaderSymbol{sec:reconstruction}{X_A}
   {Repair expression}{Linear map}
-  {The unique coefficients of each target vector on minimal repair $A$.}
-  {Rows outside the repair vanish.}
+  {For a minimal repair $A\in\mathsf P$, the unique linear map $T\to F^I$ with $GX_A(x)=x$ for $x\in T$ and with all rows outside $A$ zero.}
+  {}
   {sec:reconstruction}
 \ReaderAlias{sec:reconstruction}{X_A}{X_{A'}}
 \ReaderSymbol{sec:reconstruction}{X_B}
   {Basis expression}{Linear map}
-  {Express every target vector in the chosen basis of columns.}
-  {The nonzero rows can occupy a proper subset of the basis.}
+  {For a basis $B$, the unique linear map $T\to F^I$ with $GX_B(x)=x$ for $x\in T$ and with all rows outside $B$ zero. Some rows in $B$ may vanish too.}
+  {}
   {sec:reconstruction}
 \ReaderSymbol{sec:reconstruction}{e_i}
   {Unit vector}{Label coordinate}
-  {One at the specified label and zero elsewhere.}
-  {Applying the list map gives the column at that label.}
-  {sec:expose}
+  {The vector of $F^I$ with entry one at the label $i$ and zero elsewhere. The map $G$ sends it to $g_i$.}
+  {}
+  {sec:reconstruction}
 \ReaderAlias{sec:reconstruction}{e_i}{e_j}
 \ReaderSymbol{sec:reconstruction}{a_{ij}}
   {Basis coefficient}{Field element}
-  {Coefficient at basis label $i$ in the expansion of column $j$.}
-  {Nonzero coefficients give the edges of the exchange graph.}
+  {The coefficient of $g_i$ in the expansion of $g_j$ in the basis $B$, for $i\in B$ and $j\notin B$.}
+  {}
   {sec:expose}
 \ReaderSymbol{sec:reconstruction}{R_j}
   {Fundamental relation}{Kernel vector}
-  {Subtract the expansion of column $j$ on the basis from its unit vector.}
-  {Its support is the fundamental circuit of that column.}
-  {lem:expose}
+  {$R_j=e_j-\sum_{i\in B}a_{ij}e_i$, the dependence that expresses $g_j$ in the basis $B$.}
+  {}
+  {sec:expose}
 \ReaderSymbol{sec:reconstruction}{f}
   {Change coefficient}{Linear form}
-  {The difference of the two exposed repair expressions is the relation times this form.}
-  {A nonzero form ensures the relation is used.}
+  {A nonzero linear form on $T$ with $X_{A'}-X_A=R_jf$.}
+  {}
   {lem:expose}
 \ReaderSymbol{sec:reconstruction}{u}
   {Pivot row}{Linear form}
-  {The row of the current repair expression at the outgoing basis position.}
-  {The correction cancels this row.}
+  {The row of $X_B$ at $i_1$, the first label after $*$ on the shortest path $*,i_1,j_1,\ldots,j$. It is a nonzero linear form on $T$. Replacing $i_1$ by $j_1$ in the basis makes this row zero.}
+  {}
   {lem:expose}
 \ReaderSymbol{sec:reconstruction}{U}
   {Union of repairs}{Set of labels}
-  {Combine two minimal supports to look for a dependence.}
-  {The union obtained by exposure has exactly one circuit.}
-  {prop:visible-circuits}
+  {The union $U=A\cup A'$ of two minimal repairs.}
+  {}
+  {sec:reading-circuits}
 \ReaderSymbol{sec:reconstruction}{N}
   {Dispensable labels}{Set function}
-  {Remove from the union those labels required in every contained repair.}
-  {The minimal nonempty remaining sets are the visible circuits.}
-  {prop:visible-circuits}
+  {$N(U)$ is the set of labels of $U$ that do not belong to every minimal repair contained in $U$.}
+  {}
+  {sec:reading-circuits}
+\ReaderUse{sec:reconstruction}{sec:question}{V_A}
 \ReaderSymbol{proof-prop:small-fields}{C}
   {Nonbasis columns}{Matrix}
-  {After putting the basis in identity form the remaining columns form this matrix.}
-  {Ranks determine which square minors vanish.}
+  {The matrix of the columns outside a basis, after the basis is put in identity form.}
+  {}
   {prop:small-fields}
 \ReaderSymbol{proof-prop:small-fields}{W}
   {Added subspace}{Subspace of the target}
-  {Span the selected extra target representatives.}
-  {The intersection data determine its contribution to rank.}
+  {The subspace of $T$ spanned by the added representatives that are selected.}
+  {}
   {prop:small-fields}
 
 % Boundary observations and ambiguity
@@ -278,54 +279,55 @@
 \ReaderUse{sec:contexts}{sec:question}{\mathsf H}
 \ReaderSymbol{sec:contexts}{W}
   {Private space}{Vector space}
-  {An attachment uses fresh coordinates in this extra space.}
-  {The two systems meet only in the target.}
-  {thm:context}
+  {A fresh vector space for the attached system, whose columns lie in $T\oplus W$.}
+  {}
+  {sec:contexts}
 \ReaderSymbol{sec:contexts}{B}
   {Active visible labels}{Subset}
-  {Choose these active labels from the visible part of the original list.}
-  {They share the activation budget with the chosen attached columns.}
+  {A set of active visible labels of the list $G$.}
+  {}
   {thm:context}
 \ReaderSymbol{sec:contexts}{C}
   {Active attached labels}{Subset}
-  {These active columns come from the attached system.}
-  {Their contribution can be combined with the visible list through the boundary.}
+  {A set of active labels of the attached system.}
+  {}
   {thm:context}
 \ReaderSymbol{sec:contexts}{U_C}
   {Attached span}{Subspace}
-  {Span of the chosen active attached columns.}
-  {A boundary vector can be supplied by either side.}
+  {The span of the attached columns with labels in $C$, a subspace of $T\oplus W$.}
+  {}
   {thm:context}
 \ReaderSymbol{sec:contexts}{H_B}
   {Boundary intersection}{Subspace}
-  {The part of the target already spanned by the visible selection.}
-  {Adding one label can enlarge this space.}
+  {$H_B=T\cap V_B$, the part of the target spanned by the columns with labels in $B$.}
+  {}
   {thm:context}
 \ReaderSymbol{sec:contexts}{V_B}
   {Visible span}{Subspace}
-  {Span of the active columns selected from the visible list.}
-  {Its rank is known from the visible port.}
+  {The span of the columns $g_i$ with $i\in B$.}
+  {}
   {thm:context}
 \ReaderSymbol{sec:contexts}{d}
   {Seed profile}{Cost function}
-  {For each boundary vector record the fewest active columns needed to supply it.}
-  {Costs above the activation budget become infinite.}
-  {prop:response}
+  {A function $d:T\to\{0,\ldots,s,\infty\}$. Its value at a vector is the least number of active columns whose span contains the vector, or infinity if more than $s$ are needed.}
+  {}
+  {sec:3.1}
 \ReaderSymbol{sec:contexts}{f_A}
   {Local response}{Function of a profile}
-  {With attached seeds fixed, close the local list starting at $A$ and record its boundary costs.}
-  {Only the input profile of the attachment matters.}
-  {prop:response}
+  {$f_A(d)$ is the profile of the active labels of $G$ after $G$ alone is closed from the initial set $A$, while the attached seeds with profile $d$ stay fixed.}
+  {}
+  {sec:3.1}
 \ReaderSymbol{sec:contexts}{\Phi_A}
   {Combined response}{Function of a profile}
-  {Minimize the sum of attached and local costs over decompositions of each boundary vector.}
-  {Equality on realizable inputs characterizes identical terminal observations.}
-  {prop:response}
+  {$\Phi_A(d)=d*f_A(d)$, the least cost of each target vector when the attached seeds and the closed list are used together.}
+  {}
+  {sec:3.1}
 \ReaderSymbol{sec:contexts}{a}
   {Finite cost}{Integer}
-  {Number of seeded columns needed for a direction in the realizing gadget.}
-  {The final probe adds the unused part of the budget as compulsory axes.}
+  {In the construction of an input, the finite cost $d(v)$ of a direction of $T$. In the proof of necessity, the smaller of the two values of $\Phi_A(d)$ at the vector $x$.}
+  {}
   {prop:response}
+\ReaderUse{sec:contexts}{sec:question}{V_A}
 \ReaderUse{sec:ambiguity}{sec:question}{F}
 \ReaderUse{sec:ambiguity}{sec:question}{L}
 \ReaderUse{sec:ambiguity}{sec:question}{T}
@@ -337,24 +339,25 @@
 \ReaderUse{sec:ambiguity}{sec:question}{\mathsf S}
 \ReaderSymbol{sec:ambiguity}{E}
   {Multiplier field}{Subfield}
-  {The scalars carrying the target into itself form a field.}
-  {Every nonzero member preserves the target as a whole.}
+  {The field $E=\{a\in L:aT\subseteq T\}$ of all multipliers that carry $T$ into itself.}
+  {}
   {thm:ambiguity}
 \ReaderSymbol{sec:ambiguity}{e}
   {Multiplier degree}{Integer}
-  {The degree of the multiplier field over the base field.}
-  {It divides both the ambient and target dimensions.}
+  {The degree $e=[E:F]$.}
+  {}
   {thm:ambiguity}
+\ReaderDetail{sec:ambiguity}{e}{fact}{It divides both $k$ and $t$.}
 \ReaderSymbol{sec:ambiguity}{h}
   {Multiplier classes}{Integer}
-  {The nonzero multipliers modulo base field scalars give $(q^e-1)/(q-1)$ classes.}
-  {This bounds the number of directions needed to detect a failed alignment.}
+  {$h=(q^e-1)/(q-1)$, the number of classes of nonzero elements of $E$ up to factors in $F^\times$.}
+  {}
   {thm:ambiguity}
 \ReaderSymbol{sec:ambiguity}{R}
   {Rank of the known list}{Integer}
-  {Dimension of the space spanned by the supplied helper columns.}
-  {The tagged search problem varies the target inside this space.}
-  {thm:depth}
+  {The dimension of the space spanned by the list of columns $g_i$.}
+  {}
+  {sec:depth}
 
 % Experiments and the bound on ambiguity
 \ReaderUse{sec:experiments}{sec:question}{F}
@@ -377,78 +380,96 @@
 \ReaderUse{sec:experiments}{sec:ambiguity}{h}
 \ReaderSymbol{sec:experiments}{\lambda_S}
   {External cost}{Integer function}
-  {Fewest available directions spanning a given vector in a single external copy.}
-  {A nonzero vector costs one precisely when its direction is present.}
-  {eq:rank-one}
+  {$\lambda_S(y)$ is the least number of directions in $S$ whose span contains the vector $y$.}
+  {}
+  {sec:experiments}
+\ReaderDetail{sec:experiments}{\lambda_S}{fact}{For $y\ne0$ it is one exactly when $[y]\in S$, and $\lambda_S(0)=0$.}
 \ReaderSymbol{sec:experiments}{c}
   {Local completion cost}{Cost function}
-  {Fewest local helpers whose span falls short of the target but suffices after adding the specified direction.}
-  {Finite costs lie between $t$ and $k-1$.}
-  {eq:rank-one}
+  {$c(s)$ is the least number of local columns whose span does not contain $T$ but does so after $Fs$ is added. It is infinite if there is no such set.}
+  {}
+  {sec:experiments}
+\ReaderDetail{sec:experiments}{c}{fact}{A finite value lies between $t$ and $k-1$.}
 \ReaderSymbol{sec:experiments}{s}
   {Supplementary vector}{Nonzero field element}
-  {Its direction completes the local selection or scales a trial pattern.}
-  {Multiplying by a nonzero base field element preserves the direction.}
-  {eq:rank-one}
+  {A nonzero element of $L$. Only its direction $[s]$ matters for $c(s)$ and for membership in $S$.}
+  {}
+  {sec:experiments}
 \ReaderSymbol{sec:experiments}{\varepsilon_1}
   {Rank one price}{Minimum cost}
-  {Restrict the operational search to repair maps of rank one over the base field.}
-  {A single generator describes the image of such a map.}
+  {$\varepsilon_1(D)$ is the operational price when only maps $B$ of rank one over $F$ are allowed.}
+  {}
   {eq:rank-one}
 \ReaderSymbol{sec:experiments}{\alpha_i}
   {Block multiplier}{Field element}
-  {This coefficient scales the requested direction in external copy $i$.}
-  {In the common direction experiment every multiplier is nonzero.}
+  {Entry $i$ of a word $(1,\alpha_1,\ldots,\alpha_p)$ of $D$. A repair of rank one can use $B_i=\alpha_iB_0$.}
+  {}
   {eq:rank-one}
 \ReaderSymbol{sec:experiments}{X}
   {Trial pattern}{Set of directions}
-  {Choose one representative for each direction and repeat it $k$ times in the outer relation.}
-  {The operational threshold detects a feasible translate of this set.}
+  {A nonempty set of directions. The test repeats a representative of each direction $k$ times in the outer relation.}
+  {}
   {eq:repeat-test}
 \ReaderSymbol{sec:experiments}{H}
   {Spanning directions}{Subset}
-  {Choose directions from the external support whose sum contains the requested vector.}
-  {The minimum cardinality is its external cost.}
-  {eq:rank-one}
+  {A set of directions in $S$ whose span contains the vector $y$.}
+  {}
+  {sec:experiments}
 \ReaderSymbol{sec:common-direction}{X}
   {Parameter row}{Vector of field elements}
-  {The parameter row determines one relation word and varies linearly with the target in a repair.}
-  {Any $t$ external blocks recover it.}
-  {lem:common-direction}
+  {The row $(X_1,\ldots,X_t)$ of parameters in $L^t$ that determines a word of $D$. In a repair it is an $F$-linear map $T\to L^t$.}
+  {}
+  {sec:common-direction}
 \ReaderSymbol{sec:common-direction}{X_j}
   {Parameter component}{Linear map}
-  {The $j$th component of the parameter row in the repair.}
-  {At equality this factors as a scalar times a linear form.}
-  {lem:common-direction}
+  {Entry $j$ of the row $X$. In a repair it is an $F$-linear map $T\to L$.}
+  {}
+  {sec:common-direction}
 \ReaderSymbol{sec:common-direction}{U}
   {Trial space}{Subspace}
-  {A candidate space of dimension $t$ with a chosen basis.}
-  {Success requires a scalar multiple equal to the target.}
-  {lem:common-direction}
+  {A subspace of $L$ of dimension $t$ over $F$, with a chosen basis $u_1,\ldots,u_t$. The test asks whether a multiple $sU$ equals $T$.}
+  {}
+  {sec:common-direction}
 \ReaderSymbol{sec:common-direction}{M}
   {Test matrix}{Matrix over the base field}
-  {Every $t$ columns are independent and the first $t$ form the identity.}
-  {At least one additional column forces the common direction.}
-  {lem:common-direction}
+  {A matrix over $F$ with $t$ rows and $m\ge t+1$ columns. Its first $t$ columns form the identity, and every $t$ columns are independent.}
+  {}
+  {sec:common-direction}
 \ReaderSymbol{sec:common-direction}{m}
   {Test width}{Integer}
-  {Number of matrix columns and external blocks in this experiment.}
-  {This is also the sharp lower bound on price.}
-  {lem:common-direction}
+  {The number of columns of $M$, at least $t+1$. It is also the number of external blocks.}
+  {}
+  {sec:common-direction}
 \ReaderSymbol{sec:common-direction}{r}
   {Parameter rank}{Integer}
-  {Dimension of the image of the parameter row as the target varies.}
-  {Each set of $t$ blocks must retain this rank.}
+  {The rank over $F$ of the map $X:T\to L^t$ given by a repair.}
+  {}
   {lem:common-direction}
 \ReaderSymbol{sec:common-direction}{a}
   {Local purchases}{Integer}
-  {Count the local helpers used by the repair.}
-  {Any positive count forces the cost above the width.}
+  {The number of local helpers used by the repair.}
+  {}
   {lem:common-direction}
 \ReaderSymbol{sec:common-direction}{\ell_j}
   {Coordinate form}{Linear functional}
-  {At equality the first $t$ block maps factor through independent forms on the target.}
-  {Their scalar factors must share a direction.}
+  {At equality, the linear form $T\to F$ with $X_j=s_j\ell_j$. The forms $\ell_1,\ldots,\ell_t$ are independent.}
+  {}
+  {lem:common-direction}
+\ReaderSymbol{sec:common-direction}{\alpha_i}
+  {Column multiplier}{Nonzero element of $L$}
+  {The multiplier assigned to column $i$ of $M$. The test asks whether the direction $[\alpha_is]$ belongs to $S$.}
+  {}
+  {sec:common-direction}
+\ReaderSymbol{sec:common-direction}{u_j}
+  {Trial basis vector}{Element of $L$}
+  {Vector $j$ of the basis $u_1,\ldots,u_t$ of the trial space $U$.}
+  {}
+  {sec:common-direction}
+\ReaderAlias{sec:common-direction}{u_j}{u_1,u_t}
+\ReaderSymbol{sec:common-direction}{s_j}
+  {Scalar factor}{Nonzero element of $L$}
+  {At equality, the factor with $X_j=s_j\ell_j$. All $s_j$ have the same direction $[s]$.}
+  {}
   {lem:common-direction}
 \ReaderUse{sec:improvement}{sec:question}{q}
 \ReaderUse{sec:improvement}{sec:question}{T}
@@ -466,34 +487,35 @@
 \ReaderUse{sec:improvement}{sec:experiments}{\varepsilon_1}
 \ReaderSymbol{sec:improvement}{m}
   {External purchases}{Integer}
-  {Number of individual external coefficient functions in the optimum.}
-  {Several can occur in the same block.}
+  {The number of nonzero external coefficient functions in the repair, counted one by one even if several belong to one block.}
+  {}
   {lem:short-repair}
 \ReaderSymbol{sec:improvement}{v}
   {Test vector}{Target element}
-  {Evaluate a proposed repair on this vector to produce one relation word.}
-  {A nonzero first coordinate permits normalization for the rank one test.}
+  {A vector of $T$ at which a repair map $B$ is evaluated. In the proof of Lemma 6.1 it satisfies $B_0(v)\ne0$, and in the equation price $B(v)\ne0$.}
+  {}
   {lem:short-repair}
 \ReaderSymbol{sec:improvement}{a}
   {Local span cost}{Function}
-  {Fewest local helpers spanning both the target and the argument of the function.}
-  {At zero this gives the minimum local repair size.}
-  {eq:equation-price}
+  {$a(y)$ is the least number of local columns whose span contains $T+Fy$.}
+  {}
+  {sec:improvement}
 \ReaderSymbol{sec:improvement}{d_G}
   {Smallest dependence}{Integer}
-  {Fewest positions in a dependent sublist of the whole list.}
-  {An external copy can supply such a dependence even if the repair map vanishes.}
-  {eq:equation-price}
+  {The least number of positions of $G$ whose columns are linearly dependent.}
+  {}
+  {sec:improvement}
 \ReaderSymbol{sec:improvement}{w}
   {Relation word}{Vector}
-  {A nonzero word from the outer relation space in the equation price formula.}
-  {One linear form on the target can scale the entire word.}
+  {A nonzero word of $D$, with entries $w_0,\ldots,w_p$.}
+  {}
   {eq:equation-price}
 \ReaderSymbol{sec:improvement}{w_0}
   {First entry}{Field element}
-  {The local span must contain this entry when the local purchases already span the target.}
-  {Other entries incur external costs.}
+  {The entry at coordinate zero of the word $w$ of $D$.}
+  {}
   {eq:equation-price}
+\ReaderUse{sec:improvement}{sec:question}{F}
 \ReaderUse{proof-lem:short-repair}{sec:common-direction}{a}
 \ReaderUse{sec:omission}{sec:question}{q}
 \ReaderUse{sec:omission}{sec:question}{F}
@@ -516,345 +538,416 @@
 \ReaderUse{sec:omission}{sec:improvement}{d_G}
 \ReaderSymbol{sec:omission}{A}
   {Omission space}{Subspace}
-  {Choose one common subspace of codimension two whose sum with the target is the ambient field.}
-  {Each multiplier field line meets it in a nonzero vector.}
-  {thm:ambiguity}
+  {A subspace of $L$ of codimension two over $F$ with $T+A=L$. Each omitted direction is chosen in it.}
+  {}
+  {sec:omission}
 \ReaderSymbol{sec:omission}{U}
   {Enlarged target}{Subspace}
-  {A space of dimension $t+1$ containing the target and the chosen supplementary direction.}
-  {Local points in this space suffice to attain the span cost.}
-  {thm:ambiguity}
+  {A subspace of $L$ of dimension $t+1$ over $F$ that contains $T+Fs$.}
+  {}
+  {sec:omission}
 \ReaderSymbol{sec:omission}{W}
   {Auxiliary kernel}{Hyperplane}
-  {Inside the enlarged target take a kernel missing both specified nonzero vectors.}
-  {Local directions in it give the lower completion cost.}
-  {thm:ambiguity}
+  {The kernel in $U$ of a linear form that is nonzero at both $z$ and $s$. It has dimension $t$, and $W+Fs=U$.}
+  {}
+  {sec:omission}
 \ReaderSymbol{sec:omission}{z}
   {Adjustment vector}{Nonzero vector}
-  {Choose a common vector of the target and the omission space.}
-  {Adding a multiple of it adjusts the value of the chosen form.}
-  {thm:ambiguity}
+  {A nonzero vector of $T\cap A$.}
+  {}
+  {sec:omission}
 \ReaderSymbol{sec:omission}{g}
   {Transport scalar}{Multiplier}
-  {Choose a target preserving scalar sending none of the purchased directions to the second omission.}
-  {Fewer than $h$ external purchases leave a scalar class available.}
-  {thm:ambiguity}
+  {An element of $E^\times$ that carries none of the external directions in use to the direction omitted in the second list.}
+  {}
+  {sec:omission}
 \ReaderSymbol{sec:omission}{d}
   {Common divisor}{Integer}
-  {Greatest common divisor of the ambient and target dimensions.}
-  {Exactly its divisors can occur as multiplier degrees.}
+  {The greatest common divisor of $k$ and $t$.}
+  {}
   {cor:gcd}
+\ReaderUse{sec:omission}{sec:question}{B}
+\ReaderUse{sec:omission}{sec:improvement}{w}
 \ReaderSymbol{proof-cor:gcd}{b}
   {Field generator}{Element}
-  {Choose a generator of the extension over the proposed multiplier field.}
-  {Consecutive powers span the example target.}
+  {A generator of the field extension $L/E$.}
+  {}
   {cor:gcd}
 \ReaderSymbol{proof-cor:gcd}{r}
   {Relative dimension}{Integer}
-  {The target has dimension $t/e$ over its multiplier field.}
-  {Use the first $r$ powers beginning with one.}
+  {$r=t/e$, the dimension over $E$ of the target in the example.}
+  {}
+  {cor:gcd}
+\ReaderSymbol{proof-cor:gcd}{e}
+  {Divisor}{Integer}
+  {Any divisor of $d$. The target in the example has a multiplier field of degree $e$ over $F$.}
+  {}
   {cor:gcd}
 \ReaderSymbol{sec:reference}{H}
   {Orbit representative}{Subspace}
-  {Choose one target space in each orbit under multiplication.}
-  {The reference search counts candidate outputs in each orbit separately.}
+  {The chosen representative of one orbit of $t$-dimensional subspaces of $L$ under multiplication by $L^\times$.}
+  {}
   {prop:reference}
 \ReaderSymbol{sec:reference}{e_H}
   {Stabilizer degree}{Integer}
-  {Degree of the multiplier field of the representative $H$.}
-  {It determines that orbit's contribution to the leaf bound.}
+  {The degree over $F$ of the field of all multipliers that carry $H$ into itself.}
+  {}
   {prop:reference}
 \ReaderSymbol{sec:reference}{K}
   {Excluded hyperplane}{Subspace}
-  {Choose a hyperplane over the multiplier field that does not contain the representative.}
-  {List the field lines outside both this hyperplane and the representative.}
+  {A hyperplane of $L$ over the multiplier field $E$ of $H$ that does not contain $H$.}
+  {}
   {prop:reference}
 \ReaderSymbol{sec:reference}{b}
   {Active groups}{Integer}
-  {Number of groups in the combined test with a nonzero external coordinate.}
-  {Price $t+1$ forces exactly one active group.}
+  {The number of groups of external coordinates that contain a nonzero label in the repair.}
+  {}
   {prop:reference}
 \ReaderSymbol{sec:reference}{r}
   {Joint rank}{Integer}
-  {Rank over the base field of all external labels in the combined test.}
-  {Dropping one active coordinate per group preserves this rank.}
+  {The joint rank over $F$ of all external labels in the repair.}
+  {}
   {prop:reference}
+\ReaderUse{sec:reference}{sec:common-direction}{M}
+\ReaderUse{sec:reference}{sec:question}{S}
 \ReaderUse{sec:specified}{sec:question}{\mathsf D}
 \ReaderUse{sec:specified}{sec:common-direction}{M}
 \ReaderUse{sec:specified}{sec:common-direction}{m}
 \ReaderSymbol{sec:specified}{\alpha}
   {Final multiplier}{Field element}
-  {Scale the final specified label relative to the anchor label.}
-  {A successful query identifies the direction of their ratio.}
+  {The multiplier given to the last block, a nonzero element of $L$.}
+  {}
   {prop:specified}
+\ReaderUse{sec:specified}{sec:question}{S}
+\ReaderUse{sec:specified}{sec:question}{\mathsf O}
 
 % Adaptive containment queries
 \ReaderUse{sec:depth}{sec:question}{F}
 \ReaderUse{sec:depth}{sec:question}{q}
-\ReaderUse{sec:depth}{sec:question}{G}
-\ReaderUse{sec:depth}{sec:question}{I}
 \ReaderUse{sec:depth}{sec:question}{A}
-\ReaderUse{sec:depth}{sec:question}{T}
 \ReaderUse{sec:depth}{sec:question}{g_i}
 \ReaderUse{sec:depth}{sec:ambiguity}{R}
 \ReaderSymbol{sec:depth}{V}
   {Ambient space}{Vector space}
-  {The supplied helpers span this space of dimension $R$.}
-  {The coordinates stay fixed throughout the search.}
+  {The space over $F$ spanned by the columns $g_i$. Its dimension is $R$.}
+  {}
   {sec:depth}
 \ReaderSymbol{sec:depth}{t}
   {Target dimension}{Integer}
-  {The search assumes a known positive dimension strictly below the ambient dimension.}
-  {In the bounded dimension variant this becomes an upper bound.}
+  {The dimension of $T$, with $1\le t<R$. In Corollary 8.3 it is only an upper bound for the dimension, and $t\le R$.}
+  {}
   {thm:depth}
 \ReaderSymbol{sec:depth}{z_i}
   {Tag}{Field element}
-  {Attach one scalar to the helper at label $i$.}
-  {The lifted span must contain the target with zero tag.}
+  {The tag in $F$ that the test attaches to the helper $g_i$, for each selected label $i$.}
+  {}
   {sec:depth}
 \ReaderSymbol{sec:depth}{h}
   {Hyperplane test}{Linear functional}
-  {Evaluating it on basis helpers gives tags whose lift spans its graph.}
-  {The test succeeds precisely when the functional vanishes on the target.}
+  {A linear functional on $V$. With the tags $z_i=h(g_i)$ on a basis of helpers, the test asks whether $T\le\ker h$.}
+  {}
   {sec:depth}
 \ReaderSymbol{sec:depth}{U}
   {Query subspace}{Subspace}
-  {Vectors whose zero tagged lifts belong to the selected span.}
-  {The containment answer asks if the target lies inside.}
+  {A subspace of $V$. The question asks whether $T\le U$. For a test with tagged helpers, $U$ is the set of all $v\in V$ such that $(v,0)$ lies in the span of the selected columns $(g_i,z_i)$, $i\in A$. In Theorem 8.1 and its lower bound, $U$ may be any subspace of $V$.}
+  {}
   {sec:depth}
 \ReaderSymbol{sec:depth}{J_0}
   {Initial information}{Dual subspace}
-  {Span of the supplied functionals known to restrict independently to the target.}
-  {The restrictions themselves are unknown.}
-  {thm:depth}
+  {The span in $V^*$ of the $j$ known functionals. Restriction to $T$ is injective on $J_0$.}
+  {}
+  {sec:depth}
 \ReaderSymbol{sec:depth}{j}
   {Known coordinates}{Integer}
-  {Dimension of the supplied partial information set.}
-  {Zero gives no initial information and $t$ supplies a full coordinate system.}
-  {thm:depth}
+  {The number of known functionals, which equals $\dim J_0$, with $0\le j\le t$.}
+  {}
+  {sec:depth}
 \ReaderSymbol{sec:depth}{c}
   {Codimension}{Integer}
-  {Subtract the target dimension from the ambient dimension.}
-  {This is the dimension of the target annihilator.}
-  {thm:depth}
+  {$c=R-t$. When $\dim T=t$ it is the codimension of $T$ in $V$. In Corollary 8.3 the codimension may be larger.}
+  {}
+  {sec:depth}
 \ReaderSymbol{sec:depth}{N_i}
   {Projective point count}{Integer}
-  {An $i$ dimensional space contains $(q^i-1)/(q-1)$ lines.}
-  {In dimension zero this count vanishes.}
-  {thm:depth}
+  {$N_i=(q^i-1)/(q-1)$, the number of one-dimensional subspaces of $F^i$.}
+  {}
+  {sec:depth}
 \ReaderAlias{sec:depth}{N_i}{N_t,N_j,N_R,N_s}
 \ReaderSymbol{sec:depth}{D_j}
   {Exact depth}{Integer}
-  {Minimum worst case number of adaptive containment tests given $j$ independent restrictions.}
-  {Hyperplane queries attain the same bound as arbitrary subspaces.}
+  {$D_j=c(q^t-1)+N_t-N_j$.}
+  {}
   {thm:depth}
+\ReaderDetail{sec:depth}{D_j}{fact}{For $1\le t<R$ this is the least worst-case number of adaptive tests that identify $T$ when $j$ functionals are known.}
 \ReaderSymbol{sec:depth}{W}
   {Surviving candidate}{Dual subspace}
-  {The annihilator of the target that remains on the chosen path.}
-  {It has dimension $c$ and meets the initial information space only at zero.}
+  {The annihilator $T^\perp\le V^*$ of a candidate target. In the lower bound it is the only candidate left at the end of the chosen path.}
+  {}
   {subsec:depth-lower}
+\ReaderDetail{sec:depth}{W}{fact}{It has dimension $c$ and meets $J_0$ only in zero.}
 \ReaderSymbol{sec:depth}{W'}
-  {Neighbor}{Dual subspace}
-  {Another candidate meeting the survivor in dimension $c-1$.}
-  {Counting points needed to meet these neighbors gives the lower bound.}
+  {Neighbour}{Dual subspace}
+  {A subspace $H+\langle x+w_0\rangle$ of $V^*$. It has dimension $c$ and meets $W$ in the hyperplane $H$.}
+  {}
   {subsec:depth-lower}
 \ReaderSymbol{sec:depth}{B}
   {Chosen offsets}{Subset}
-  {For a fixed direction in the quotient collect the offsets in the survivor of the points chosen at negative answers.}
-  {The relevant affine hyperplanes must all meet this set.}
+  {For one projective direction of $V^*/W$ with representative $x$, the set of all $w\in W$ such that $\langle x+w\rangle$ is a chosen point.}
+  {}
   {subsec:depth-lower}
 \ReaderSymbol{sec:depth}{H}
   {Linear hyperplane}{Subspace}
-  {A codimension one subspace of the surviving dual space.}
-  {Translate it by an offset to describe the points of a neighbor.}
+  {A linear hyperplane of $W$.}
+  {}
   {subsec:depth-lower}
 \ReaderSymbol{sec:depth}{x}
   {Direction representative}{Dual vector}
-  {Choose a lift of a fixed projective direction in the quotient by the survivor.}
-  {Points above it normalize uniquely to this lift plus an offset.}
+  {An element of $V^*$ outside $W$ whose image in $V^*/W$ spans the fixed projective direction.}
+  {}
   {subsec:depth-lower}
 \ReaderSymbol{sec:depth}{w}
   {Offset}{Dual vector}
-  {Element of the survivor describing a normalized point in a fixed quotient direction.}
-  {The selected offsets form a blocking set for the relevant affine hyperplanes.}
+  {An element of $W$. The points of $V^*$ above the fixed direction are $\langle x+w\rangle$.}
+  {}
   {subsec:depth-lower}
+\ReaderSymbol{sec:depth}{T}
+  {Target}{Unknown subspace of $V$}
+  {The subspace of $V$ that the tests must identify. Its dimension is the known number $t$, except in Corollary 8.3, where $t$ is only an upper bound.}
+  {}
+  {sec:depth}
+\ReaderSymbol{sec:depth}{G}
+  {Helper list}{Known spanning list}
+  {The known list $(g_i)_{i\in I}$ of labelled vectors that spans $V$.}
+  {}
+  {sec:depth}
+\ReaderSymbol{sec:depth}{w_0}
+  {Hyperplane offset}{Element of $W$}
+  {The vector that moves the linear hyperplane $H$ to the affine hyperplane $w_0+H$ of $W$.}
+  {}
+  {subsec:depth-lower}
+\ReaderSymbol{sec:depth}{u_i}
+  {Retained functional}{Element of $V^*$}
+  {A functional that the procedure keeps. The restrictions of the retained functionals to $T$ are independent.}
+  {}
+  {subsec:depth-upper}
+\ReaderAlias{sec:depth}{u_i}{u_1}
+\ReaderSymbol{sec:depth}{I}
+  {Helper labels}{Index set}
+  {The set of all labels of the list $G$.}
+  {}
+  {sec:depth}
 \ReaderSymbol{subsec:depth-chart}{M}
   {Graph matrix}{Matrix}
-  {With a full information set the target is the graph of this $c$ by $t$ matrix.}
-  {One row at a time attains the optimal depth.}
+  {A $c\times t$ matrix over $F$ with $T=\{(x,Mx):x\in F^t\}$.}
+  {}
   {subsec:depth-chart}
 \ReaderSymbol{subsec:depth-chart}{x}
   {Graph parameter}{Vector}
-  {The first $t$ coordinates of a target vector.}
-  {Multiplication by the graph matrix gives the rest.}
+  {A vector of $F^t$. It gives the point $(x,Mx)$ of the target.}
+  {}
   {subsec:depth-chart}
 \ReaderSymbol{subsec:depth-chart}{z}
   {Row selector}{Vector}
-  {A prescribed length $c$ vector selects a linear combination of the matrix rows.}
-  {The answer compares that combination to the prescribed vector $y$.}
+  {A prescribed vector of $F^c$. The test asks whether $M^{\mathsf T}z=y$.}
+  {}
   {subsec:depth-chart}
 \ReaderSymbol{subsec:depth-chart}{y}
   {Proposed row value}{Vector}
-  {A length $t$ vector to compare with the selected combination of rows.}
-  {One candidate can be inferred after all the others fail.}
+  {A prescribed vector of $F^t$. The test asks whether $M^{\mathsf T}z=y$.}
+  {}
   {subsec:depth-chart}
 \ReaderSymbol{subsec:depth-bounded}{s}
   {Actual dimension}{Integer}
-  {The target may have any dimension between $j$ and $t$.}
-  {The upper bound charges the unused independent steps separately.}
+  {The actual dimension of $T$, with $j\le s\le t$.}
+  {}
   {cor:depth-bounded}
 \ReaderSymbol{subsec:depth-rank}{D}
   {Tested functionals}{Dual subspace}
-  {A rank query on the annihilator of this subspace reveals the rank of its restrictions to the target.}
-  {The subspace must be nonzero and proper.}
+  {A nonzero proper subspace of $V^*$. A rank answer for $U=D^\perp$ gives the rank of the restrictions of $D$ to $T$.}
+  {}
   {subsec:depth-rank}
-
-% Tagged lifts and profile counting
-\ReaderUse{sec:lifts}{sec:question}{I}
+\ReaderSymbol{subsec:depth-rank}{v}
+  {Remaining functional}{Element of $V^*$}
+  {A basis element that was not retained. The tests read its coefficients on the retained restrictions.}
+  {}
+  {subsec:depth-rank}
+\ReaderSymbol{subsec:depth-rank}{U}
+  {Query subspace}{Subspace}
+  {A subspace of $V$. The answer to the query is $\dim(U\cap T)$.}
+  {}
+  {subsec:depth-rank}
 \ReaderUse{sec:lifts}{sec:question}{F}
 \ReaderUse{sec:lifts}{sec:question}{q}
 \ReaderUse{sec:lifts}{sec:question}{g_i}
 \ReaderUse{sec:lifts}{sec:question}{A}
-\ReaderUse{sec:lifts}{sec:question}{G}
-\ReaderUse{sec:lifts}{sec:question}{T}
 \ReaderUse{sec:lifts}{sec:question}{r}
 \ReaderUse{sec:lifts}{sec:question}{b}
 \ReaderUse{sec:lifts}{sec:ambiguity}{R}
 \ReaderUse{sec:lifts}{sec:depth}{V}
 \ReaderSymbol{sec:lifts}{t}
   {Target dimension}{Positive integer}
-  {The number of independent target vectors is fixed.}
-  {The list and its rank can vary in the summary comparisons.}
-  {thm:summaries}
+  {The fixed dimension of $T$, at least one.}
+  {}
+  {sec:lifts}
 \ReaderSymbol{sec:lifts}{V_A}
   {Projected span}{Subspace}
-  {Span the selected columns before adding the tags.}
-  {Its rank and target containment govern profile counts.}
-  {thm:summaries}
+  {The span of the columns $g_i$ with $i\in A$, without tags.}
+  {}
+  {sec:lifts}
 \ReaderSymbol{sec:lifts}{V_B}
   {Span of a comparison set}{Subspace}
-  {The span of the selected comparison labels before tags.}
-  {The proof uses this space to test independence in the quotient.}
-  {thm:summaries}
+  {The span of the columns $g_i$ with $i\in B$, without tags.}
+  {}
+  {sec:lifts}
 \ReaderSymbol{sec:lifts}{c}
   {Containment bit}{Set function}
-  {One when the projected span contains the whole target and zero otherwise.}
-  {The bit ignores tags.}
-  {thm:summaries}
+  {$c(A)=1$ if $T\subseteq V_A$, and $c(A)=0$ otherwise.}
+  {}
+  {sec:lifts}
 \ReaderSymbol{sec:lifts}{\mathcal P}
   {Tagged support family}{Set of supports}
-  {Keep the index sets occurring as minimal lifted repairs with one tag per occupied fibre.}
-  {Forget which tags were used.}
-  {thm:summaries}
+  {The family of the sets of labels that occur as minimal repairs of $T\times0$ with one tagged column for each label used, over all tags. The tags are forgotten.}
+  {}
+  {sec:9.1}
 \ReaderSymbol{sec:lifts}{\ell}
   {Tag dimension}{Positive integer}
-  {Each tag can belong to a vector space of this dimension over the base field.}
-  {The counting formula allows dimensions above one.}
-  {eq:profile}
+  {The dimension of the space $F^\ell$ in which the tags lie, at least one. Elsewhere in the section $\ell=1$.}
+  {}
+  {thm:summaries}
 \ReaderSymbol{sec:lifts}{D}
   {Allowed tag positions}{Subset of labels}
-  {All tags outside this set are fixed at zero when counting failures.}
-  {The complementary set imposes vanishing conditions on the functional.}
+  {A set of labels. In the count, tags outside $D$ are zero.}
+  {}
   {thm:summaries}
 \ReaderSymbol{sec:lifts}{C}
   {Row space}{Linear code}
-  {Evaluate every linear functional on all helper columns.}
-  {The failing tag assignments span this space.}
+  {The space of the rows $(\phi(g_i))_{i\in I}$ for all linear functionals $\phi$ on $V$.}
+  {}
   {thm:summaries}
 \ReaderSymbol{sec:lifts}{C_0}
   {Vanishing subcode}{Subspace}
-  {Evaluation rows of functionals that vanish on the target.}
-  {Remove these from the row space to obtain the failing assignments.}
+  {The rows $(\phi(g_i))_{i\in I}$ for the functionals $\phi$ that vanish on $T$.}
+  {}
   {thm:summaries}
 \ReaderSymbol{sec:lifts}{\phi}
   {Evaluated functional}{Linear form}
-  {When a tag row kills the kernel of the list it comes from this unique linear functional.}
-  {The lifted span is then the graph of the functional.}
+  {A linear functional on $V$. When the span of the tagged columns contains no vertical line, it is the graph of a unique $\phi$.}
+  {}
   {thm:summaries}
 \ReaderSymbol{sec:lifts}{Y}
   {Target matrix}{Matrix}
-  {The columns form a basis of the target.}
-  {Solving for these columns recovers the whole target by linearity.}
+  {A matrix whose $t$ columns form a basis of $T$.}
+  {}
   {eq:profile}
 \ReaderSymbol{sec:lifts}{M}
   {Slot matrix}{Matrix}
-  {Each ordered slot contributes its original helper column before tagging.}
-  {Several slots may have the same label.}
+  {The matrix of the untagged columns of all slots, with $m_i$ slots for the label $i$.}
+  {}
   {eq:profile}
 \ReaderSymbol{sec:lifts}{m_i}
   {Fibre multiplicity}{Integer}
-  {Number of selections from the fibre over label $i$.}
-  {The factorial removes the order of slots within that fibre.}
+  {The number of selections with label $i$.}
+  {}
   {eq:profile}
 \ReaderSymbol{sec:lifts}{m}
   {Total slots}{Integer}
-  {Sum the fibre multiplicities.}
-  {This is the number of columns of the slot matrix.}
+  {The total number $m=\sum_im_i$ of selections.}
+  {}
   {eq:profile}
 \ReaderSymbol{sec:lifts}{r_0}
   {Projected rank}{Integer}
-  {Rank of the slot matrix before lifting.}
-  {The difference from the number of slots is its nullity.}
+  {The rank of $M$.}
+  {}
   {eq:profile}
 \ReaderSymbol{sec:lifts}{d}
   {Slot nullity}{Integer}
-  {Dimension of the kernel of the projected slot matrix.}
-  {The tag matrix must be injective on this kernel.}
+  {$d=m-r_0$, the dimension of the kernel of $M$.}
+  {}
   {eq:profile}
 \ReaderSymbol{sec:lifts}{N}
   {Complete solutions}{Integer}
-  {Count solutions of the target matrix equation with every coefficient row used.}
-  {Inclusion and exclusion remove solutions with unused slots.}
+  {The number of matrices $X$ with $MX=Y$ and no zero row.}
+  {}
   {eq:profile}
 \ReaderSymbol{sec:lifts}{X}
   {Recovery matrix}{Matrix}
-  {Each column gives coefficients recovering one target basis vector.}
-  {Each row must be nonzero in a minimal repair.}
+  {A solution of $MX=Y$. Its columns express the chosen basis of $T$ by the untagged columns.}
+  {}
   {eq:profile}
 \ReaderSymbol{sec:lifts}{U}
   {Selected slots}{Subset}
-  {The subset of ordered positions allowed in an inclusion and exclusion term.}
-  {Several slots can correspond to one helper label.}
+  {A subset of the slots in the inclusion-exclusion sum.}
+  {}
   {eq:profile}
 \ReaderSymbol{sec:lifts}{I_U}
   {Occupied labels}{Set}
-  {The labels of the slots in $U$.}
-  {Their rank gives the number of free coefficient choices per target vector.}
+  {The set of labels of the slots in $U$.}
+  {}
   {eq:profile}
 \ReaderSymbol{sec:lifts}{X_0}
   {Initial recovery}{Matrix}
-  {Use an independent minimal projected repair and extend by zero rows.}
-  {A kernel correction adjusts the tags without changing the represented target.}
+  {The solution of $MX=Y$ that uses only the minimal repair $B$, with zero rows at the other labels.}
+  {}
   {thm:summaries}
+\ReaderSymbol{sec:lifts}{T}
+  {Target}{Subspace of $V$}
+  {A subspace of $V$ of positive dimension $t$. A selection of tagged columns succeeds if its span contains $T\times0$.}
+  {}
+  {sec:lifts}
+\ReaderSymbol{sec:lifts}{G}
+  {List matrix}{Matrix}
+  {The matrix with the columns $g_i$, $i\in I$, which span $V$. Zero columns and repeated columns are allowed.}
+  {}
+  {sec:lifts}
+\ReaderSymbol{sec:lifts}{I}
+  {Labels}{Index set}
+  {The set of all labels of the list $G$.}
+  {}
+  {sec:lifts}
 \ReaderSymbol{proof-thm:summaries}{a}
-  {Kernel relation}{Vector}
-  {In the minimal dependence argument this vector spans the kernel of the selected matrix.}
-  {In the earlier row space argument it denotes a row in the vanishing subcode.}
+  {Kernel relation or product index}{Vector or integer index}
+  {In the recovery of ranks, a vector that spans the kernel of the columns in $B\cup D'$. In the argument on single bits, a row of $C_0$. In the count of minimal repairs, the index of the product, from $0$ to $d-1$.}
+  {}
   {thm:summaries}
 \ReaderSymbol{proof-thm:summaries}{u}
   {Chosen tag row}{Vector}
-  {The tag row is nonzero on the dependence and on the initial target expression.}
-  {At most two entries equal one and all others vanish.}
+  {In the recovery of ranks, the row of tags on $B\cup D'$. At most two of its entries are one, and the rest are zero.}
+  {}
+  {thm:summaries}
+\ReaderSymbol{proof-thm:summaries}{B}
+  {Auxiliary labels}{Set of labels}
+  {In the argument on counts, a maximal subset of $A$ whose columns do not span a space containing $T$. In the recovery of ranks, a minimal repair without tags inside $A$.}
+  {}
+  {thm:summaries}
+\ReaderSymbol{proof-thm:summaries}{C'}
+  {Candidate labels}{Set of labels}
+  {A subset of $A\setminus B$ that is tested for independence modulo $V_B$. It is not related to the row space $C$.}
+  {}
+  {thm:summaries}
+\ReaderSymbol{proof-thm:summaries}{D'}
+  {Further labels}{Set of labels}
+  {In the recovery of ranks, a minimal dependent subset of $C'$ modulo $V_B$. At the end of the proof, an inclusion-minimal set of labels disjoint from $A$ such that the columns in $A\cup D'$ span a space containing $T$.}
+  {}
   {thm:summaries}
 \ReaderSymbol{proof-prop:weight}{B}
   {Working basis}{Independent list}
-  {Start with a minimal repair and extend it to a basis using tag tests.}
-  {A retained repair position stays nonzero on the target.}
+  {A list of independent columns that starts as a minimal repair and is extended to a basis of $V$.}
+  {}
   {prop:weight}
 \ReaderSymbol{proof-prop:weight}{u}
   {Basis tags}{Row vector}
-  {The tags on a basis specify a linear functional on the ambient space.}
-  {The test on the basis fails when this functional is nonzero on the target.}
+  {The row of tags on the basis, read as a linear functional on $V$. The test on the whole basis fails exactly when it is nonzero on $T$.}
+  {}
   {prop:weight}
 \ReaderSymbol{proof-prop:weight}{a}
   {Extra column or scale}{Coordinate data}
-  {Express the extra helper in the chosen basis and compare its tag to recover the coordinates.}
-  {In the line example the scalar $a$ scales the repeated second axis.}
+  {The coordinates of an extra column in the basis. In the example with $t=1$, the scalar in the third column $ae_2$.}
+  {}
   {prop:weight}
 \ReaderSymbol{proof-prop:weight}{v}
   {Extra tag}{Scalar}
-  {The assigned tag of the extra helper.}
-  {The enlarged test fails exactly when this agrees with the basis functional and that functional is nonzero on the target.}
+  {The tag of the extra column $a$. The enlarged test fails exactly when $u$ is nonzero on $T$ and $v=ua$.}
+  {}
   {prop:weight}
 
 % Separating the nine observations
@@ -878,75 +971,77 @@
 \ReaderUse{sec:separations}{sec:question}{\mathsf D}
 \ReaderUse{sec:separations}{sec:question}{\mathsf S}
 \ReaderUse{sec:separations}{sec:question}{\mathsf O}
-\ReaderUse{sec:separations}{sec:lifts}{V_A}
 \ReaderSymbol{sec:separations}{v}
   {Exterior column}{Vector}
-  {This column lies outside the target.}
-  {Differences with its translates can supply a basis of the target.}
-  {prop:radius}
+  {A column of the list outside $T$.}
+  {}
+  {subsec:separate-supports}
+\ReaderUse{sec:separations}{sec:question}{V_A}
 \ReaderSymbol{proof-prop:radius}{m}
   {Exterior groups}{Integer}
-  {Use $k-t+1$ groups whose images modulo the target have one relation.}
-  {A selection missing any group cannot detect the translation through its target expressions.}
+  {$m=k-t+1$, the number of groups of columns outside $T$.}
+  {}
   {prop:radius}
 \ReaderSymbol{proof-prop:radius}{z_i}
   {Group representative}{Vector}
-  {Translate the entire target by this vector to form the group of exterior columns.}
-  {The last representative closes the relation modulo the target.}
+  {The vector of group $i$, which consists of the columns $z_i+u$ with $u\in T$. The first $m-1$ lift a basis of $L/T$, and $z_m=x_1-\sum_{i<m}z_i$.}
+  {}
   {prop:radius}
 \ReaderAlias{proof-prop:radius}{z_i}{z_m}
 \ReaderSymbol{proof-prop:radius}{x_1}
   {Distinguished basis vector}{Target element}
-  {The first target basis vector is the sum of the original group representatives.}
-  {Subtract it from the first group to change a full size repair.}
+  {The first vector of the basis $x_1,\ldots,x_t$ of $T$. It equals $z_1+\cdots+z_m$.}
+  {}
   {prop:radius}
 \ReaderSymbol{proof-prop:radius}{u}
   {Offset}{Target element}
-  {Add this vector to a group representative.}
-  {The construction includes all such offsets in both parts of the list.}
+  {Any vector of $T$.}
+  {}
   {prop:radius}
 \ReaderSymbol{subsec:separate-columns}{h}
   {Extra protected column}{Vector}
-  {Add the sum of the three axes to the protected list.}
-  {The target is chosen to exclude this column.}
+  {The column $h=e_1+e_2+e_3$ added to the protected part.}
+  {}
   {subsec:separate-columns}
 \ReaderSymbol{subsec:separate-columns}{a}
   {Example parameter}{Field element}
-  {The first example uses it in the target normal and the second in a point on a projective line.}
-  {The field size restrictions permit the required distinct values.}
+  {In the first example, the element of $F\setminus\{0,1\}$ with $2+a\ne0$ in $T=\ker(1,1,a)$. In the second, an element of $F$ such that $0,1,a,b$ are distinct.}
+  {}
   {subsec:separate-columns}
 \ReaderSymbol{subsec:separate-columns}{b}
-  {Second point parameter}{Field element}
-  {A further point on the projective line has representative $z+bx$.}
-  {The parameters zero, one, $a$ and $b$ must all differ.}
+  {Augmented rank or second point parameter}{Set function or field element}
+  {In the first example, $b(A)=\dim(V_A+T)$. In the second, an element of $F$ such that $0,1,a,b$ are distinct.}
+  {}
   {subsec:separate-columns}
 \ReaderSymbol{subsec:separate-columns}{z}
   {First exterior direction}{Basis vector}
-  {Columns in this group vary by multiples of the first target basis vector.}
-  {A projective equivalence would have to fix three points on its line.}
+  {A basis vector outside $T$. The columns $z,z+x,z+ax,z+bx$ form the first group.}
+  {}
   {subsec:separate-columns}
 \ReaderSymbol{subsec:separate-columns}{w}
   {Second exterior direction}{Basis vector}
-  {The columns containing this vector form the other group.}
-  {Their target contribution is unchanged by the exchange.}
+  {A basis vector outside $T$. The columns $w,w+x,w+y$ form the second group.}
+  {}
   {subsec:separate-columns}
+\ReaderUse{subsec:separate-columns}{sec:question}{r}
 \ReaderUse{sec:field-separation}{sec:experiments}{c}
 \ReaderUse{sec:field-separation}{sec:experiments}{X}
 \ReaderSymbol{sec:field-separation}{z}
   {First exterior axis}{Basis vector}
-  {The first local triple uses this axis.}
-  {Swapping the exterior axes changes whether it can complete a deficient local selection.}
+  {A basis vector outside $T=\langle x,y\rangle$. The local columns of the first list are $z,z+x,z+y$.}
+  {}
   {sec:field-separation}
 \ReaderSymbol{sec:field-separation}{w}
   {Second exterior axis}{Basis vector}
-  {The protected triple uses this axis before the exchange.}
-  {Swapping the two axes preserves the direction set and target.}
+  {A basis vector outside $T=\langle x,y\rangle$. The protected columns of the first list are $w,w+x,w+y,x$.}
+  {}
   {sec:field-separation}
 \ReaderSymbol{sec:field-separation}{x}
   {Distinguished target point}{Basis vector}
-  {Its direction lies on both projective lines containing three support points.}
-  {A multiplier preserving the support must fix this direction.}
+  {A basis vector of $T=\langle x,y\rangle$. It is also a protected column of the first list.}
+  {}
   {sec:field-separation}
+\ReaderDetail{sec:field-separation}{x}{fact}{Its direction is the only one on two projective lines that contain three directions of $S$.}
 
 % Combining the experiments
 \ReaderUse{sec:joint}{sec:question}{F}
@@ -971,14 +1066,24 @@
 \ReaderUse{proof-thm:order}{sec:question}{A}
 \ReaderUse{proof-thm:order}{sec:question}{r}
 \ReaderUse{proof-thm:order}{sec:question}{b}
-\ReaderUse{proof-thm:order}{sec:lifts}{V_A}
 \ReaderSymbol{proof-thm:order}{v}
   {Exterior column}{Vector}
-  {The list contains this column outside the target.}
-  {Enough translates remain after an omission to exhibit a minimal repair using it.}
+  {A column of the list outside $T$.}
+  {}
   {thm:order}
 \ReaderSymbol{proof-thm:order}{u}
   {Target difference}{Vector}
-  {An available translate of the exterior column differs from it by this target vector.}
-  {A basis of differences makes the column visible.}
+  {A vector of $T$ such that the direction $[v+u]$ is in the list.}
+  {}
   {thm:order}
+\ReaderUse{proof-thm:order}{sec:question}{V_A}
+\ReaderSymbol{par:tagged-search}{t}
+  {Target dimension}{Integer}
+  {The dimension of the space to be identified in the space of dimension $R$ spanned by the list, with $1\le t<R$.}
+  {}
+  {sec:depth}
+\ReaderSymbol{cor:gcd}{e}
+  {Divisor}{Integer}
+  {The least divisor $e\ge3$ of $d=\gcd(k,t)$ with $(q^e-1)/(q-1)>t+1$.}
+  {}
+  {cor:gcd}

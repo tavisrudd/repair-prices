@@ -1,4 +1,5 @@
 \section{What an attached system can observe}\label{sec:contexts}
+\ReaderFocus{ex:axes}%
 
 Give the attached system a copy of $T$ as its boundary. It has a
 finite list of columns in $T\oplus W$, where $W$ is a fresh vector
@@ -9,11 +10,11 @@ repair budget. Repeat to closure. The observations are the terminal
 active labels of the attached system. We compare systems under a
 single identification of their boundaries for all experiments.
 
-\begin{theorem}\label{thm:context}
+\begin{theorem}[Attached systems and target intersections]\label{thm:context}\uses{sec:question}
 For fixed $s\ge k$ the collection of these observations over all
 attachments and all initial active sets is equivalent to $\mathsf H$.
 For every $s$, $\mathsf H$ suffices.
-\end{theorem}
+\end{theorem}\uses{eq:visible-split, prop:visible-circuits}
 \begin{proof}
 For necessity, start with local list indices $A\subseteq I$ active
 and attach just one inactive vector $x\in T$. Until it activates,
@@ -43,7 +44,7 @@ expression lies in the intersection. This simulates every activation
 and hence the terminal set.
 \end{proof}
 
-\subsection{A finite test for a fixed initial set}
+\subsection{A finite test for a fixed initial set}\label{sec:3.1}
 The quantification over all attachments has a finite equivalent even
 when $s<k$. Use costs $0,\ldots,s,\infty$, replacing larger sums
 by infinity. A set of active columns has profile $d:T\to
@@ -63,7 +64,7 @@ profile $f_A(d)$. This depends only on $d$ since the contribution
 from the attachment to a local expression belongs to $T$.
 Define $\Phi_A(d)=d*f_A(d)$.
 
-\begin{proposition}\label{prop:response}
+\begin{proposition}[Finite test for all attachments]\label{prop:response}
 The realizable inputs are exactly the functions $d$ zero at zero,
 positive elsewhere, constant on directions and subadditive for the
 truncated sum. Two seeded lists on the same boundary give identical

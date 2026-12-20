@@ -13,6 +13,7 @@ pdftitle={Repair Prices and Subspace Containment in Linear Codes}]{hyperref}
 \theoremstyle{definition}
 \newtheorem{example}[theorem]{Example}
 \newtheorem{remark}[theorem]{Remark}
+\input{reader-annotations}
 \title{Repair Prices and Subspace Containment\\in Linear Codes\\[5pt]
 \large\itshape What Determines a Linear Repair Port?}
 \author{Tavis Rudd}
@@ -42,11 +43,12 @@ assignments.
 \input{contexts}
 
 \section{How much ambiguity can prices leave?}\label{sec:ambiguity}
+\ReaderFocus{thm:ambiguity}%
 We now compare $\mathsf O$ with $\mathsf S$. Count only different
 pairs $(T,S)$ up to simultaneous scalar multiplication, regardless of
 how many labelled designs produce each pair.
 
-\begin{theorem}[Maximum ambiguity]\label{thm:ambiguity}
+\begin{theorem}[Maximum ambiguity]\label{thm:ambiguity}\uses{sec:question}
 Fix the scalar orbit of $T$. Write
 $E=\{a\in L:aT\subseteq T\}$, $e=[E:F]$ and $h=(q^e-1)/(q-1)$.
 The largest number of inequivalent pairs producing one operational
@@ -58,7 +60,8 @@ price table is
  \end{cases}
 \]
 The maximum is unchanged if the table also records all equation prices.
-\end{theorem}
+\end{theorem}\uses{eq:repeat-test, lem:common-direction, sec:common-direction, eq:rank-one, lem:short-repair, eq:equation-price}
+\ReaderPlate{4}%
 
 For example, take $T=\mathbb F_8$ inside $\mathbb F_{64}$ over
 $\mathbb F_2$. Here $h=7$ and the maximum is nine. Think of deleting
@@ -76,6 +79,7 @@ which every $t$ columns are independent supplies such a test. For the
 deletion example the same independence condition bounds the length
 of any repair that improves on a single direction.
 
+\ReaderScope{par:tagged-search}{identifying a target by tagged tests}%
 In Section~\ref{sec:depth} we turn to tagged spanning tests. On a fixed
 spanning list of rank $R$, identifying a varying $t$-space with $1\le t<R$ takes exactly
 \[
@@ -85,6 +89,7 @@ adaptive yes-or-no entries in the worst case. Each projective direction
 in a quotient contributes a separate affine blocking problem.
 Section~\ref{sec:joint} returns to the nine positions and explains
 which ones the labelled tag assignments separate.
+\ReaderScopeEnd
 
 \input{prices}
 \input{depth}

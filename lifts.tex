@@ -1,4 +1,5 @@
 \section{What the tags record about the list}\label{sec:lifts}
+\ReaderFocus{prop:joint}%
 Now let the list itself vary. Fix the labels $I$, the field $F$ and
 the positive target dimension $t$. The columns $g_i$ span $V$ and may
 include zeros and repetitions. Write $V_A=\langle g_i:i\in A\rangle$,
@@ -11,7 +12,7 @@ Here $G$ denotes the matrix of the list. An isomorphism must send
 each column to the column with the same label, including its scale,
 and carry the target onto the target.
 
-\subsection{Three ways to retain a table}
+\subsection{Three ways to retain a table}\label{sec:9.1}
 A full fibre at $i$ consists of all $(g_i,z)$ with $z\in F$.
 Call a selection a minimal repair if it spans $T\times0$ and no
 proper subset does. Its profile records the number selected in each
@@ -19,7 +20,7 @@ fibre. First keep just the family $\mathcal P$ of sets of indices
 occurring as minimal repairs with one selection per occupied fibre,
 forgetting the tags.
 
-\begin{theorem}\label{thm:summaries}
+\begin{theorem}[Data determined by three tag summaries]\label{thm:summaries}
 The following summaries determine exactly the data indicated.
 \begin{enumerate}
 \item The family $\mathcal P$ determines and is determined by $(r,c)$.
@@ -140,15 +141,15 @@ compare the planes with bases $(111000,000111)$ and $(110000,001111)$.
 Both require all six indices for containment, but adjoining the target
 to the first two columns gives ranks four and three.
 
-\subsection{How many nonzero tags are needed?}
+\subsection{How many nonzero tags are needed?}\label{sec:9.2}
 Allow arbitrary subsets of the list, still with one tag per selected
 index and zero target tag. Count the nonzero tags in a single test.
 
-\begin{proposition}\label{prop:weight}
+\begin{proposition}[Least sufficient number of nonzero tags]\label{prop:weight}
 The least weight bound sufficient to determine the labelled
 representation and target uniformly over all spanning lists is
 $\max(2,t)$ for $q=2$ and $\max(3,t+1)$ for $q>2$.
-\end{proposition}
+\end{proposition}\uses{thm:depth}
 
 \begin{proof}
 Delete columns using zero tags down to a minimal repair. It is
@@ -190,12 +191,13 @@ and untagged.
 
 \input{separations}
 \section{Keeping both tables}\label{sec:joint}
+\ReaderFocus{prop:joint}%
 Return to the omissions of Section~\ref{sec:omission}. Apply the tag
 experiment to the full list in an external block, retaining the marks
 that distinguish local and protected positions. The following count
 concerns this family.
 
-\begin{proposition}\label{prop:joint}
+\begin{proposition}[Two classes under the full assignment table]\label{prop:joint}\uses{sec:omission, sec:lifts, sec:9.1}
 One can label and scale the columns so that the full assignment table
 splits the $(q^k-1)/(q^e-1)$ inequivalent pairs into just two classes,
 of sizes
@@ -204,7 +206,8 @@ of sizes
           \frac{q^t-1}{q^e-1}.
 \]
 Even the family of profiles $\mathcal P$ separates these classes.
-\end{proposition}
+\end{proposition}\uses{thm:summaries, sec:omission}
+\ReaderPlate{6}%
 
 \begin{proof}
 Write $A$ for the common codimension-two space used to choose the

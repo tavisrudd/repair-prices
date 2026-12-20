@@ -1,4 +1,5 @@
 \section{Two experiments with the operational price}\label{sec:experiments}
+\ReaderFocus{thm:ambiguity}%
 
 An external block asked to supply a single vector $y$ costs
 \[
@@ -66,7 +67,7 @@ space
                (\alpha_i (XM)_i)_{i=1}^m\right):X\in L^t\right\}.
 \]
 
-\begin{lemma}\label{lem:common-direction}
+\begin{lemma}[Price test for a common multiplier]\label{lem:common-direction}\uses{sec:question}
 For this experiment $\varepsilon(D)\ge m$, with equality precisely
 when some $s\in L^\times$ satisfies
 \[
@@ -122,13 +123,14 @@ Row reduction gives the required matrix with $m=q+1$. This proves
 the upper bounds in Theorem~\ref{thm:ambiguity}.
 
 \section{Repairs that improve on rank one}\label{sec:improvement}
+\ReaderFocus{thm:ambiguity}%
 
 The same column independence arises inside an optimal repair when
 the local cost $c$ is constant at its lower bound. Here the columns
 are the individual coefficient functions, even when several belong
 to one block.
 
-\begin{lemma}\label{lem:short-repair}
+\begin{lemma}[Optimal repairs cheaper than rank one]\label{lem:short-repair}\uses{sec:experiments, sec:repetition}
 Suppose $c(s)=t$ for all $s\ne0$. If
 $\varepsilon(D)<\varepsilon_1(D)$, every operational optimum uses
 no local helpers. Its $m$ external coefficient functions have every
@@ -136,7 +138,7 @@ $t$ independent, and
 \[
  m\le q+t-1,\qquad m\le t+1\quad\text{if }t\ge q.
 \]
-\end{lemma}
+\end{lemma}\uses{eq:rank-one, lem:common-direction}
 
 \begin{proof}
 Take an optimum with $a$ local and $m$ external helpers. For any
@@ -182,6 +184,7 @@ $w$ by a nonzero linear form on $T$ and using local expressions
 in a span containing $T+Fw_0$.
 
 \section{Omitting one direction}\label{sec:omission}
+\ReaderFocus{thm:ambiguity}%
 
 \begin{proof}[Completion of the proof of Theorem~\ref{thm:ambiguity}]
 Suppose $e\ge3$ and $h>t+1$. We shall place all possible omissions
@@ -244,7 +247,7 @@ other, since $a$ is constant. Thus all equation prices agree as well.
 There are $(q^k-1)/(q^e-1)$ lines over $E$, attaining the bound.
 \end{proof}
 
-\begin{corollary}\label{cor:gcd}
+\begin{corollary}[Ambiguity in terms of the dimensions]\label{cor:gcd}\uses{sec:question}
 Put $d=\gcd(k,t)$. The operational table determines every pair up
 to simultaneous scaling exactly when
 \[
@@ -253,7 +256,7 @@ to simultaneous scaling exactly when
 Otherwise the largest ambiguity over all targets is
 $(q^k-1)/(q^e-1)$ for the least divisor $e\ge3$ of $d$ with
 $(q^e-1)/(q-1)>t+1$. Both statements persist with equation prices added.
-\end{corollary}
+\end{corollary}\uses{thm:ambiguity}
 
 \begin{proof}
 Every divisor $e$ of $d$ occurs. Over $E=\mathbb F_{q^e}$ take a
@@ -274,14 +277,14 @@ also certifies that in these coordinates the support contains $[1]$.
 Require the output to be such a space. Each test asks whether
 $\varepsilon(D)=t+1$, with no limit on the number of blocks.
 
-\begin{proposition}\label{prop:reference}
+\begin{proposition}[Number of adaptive tests for a reference]\label{prop:reference}\uses{sec:question, thm:ambiguity}
 Choose one $H$ in each scalar orbit of $t$-spaces and let $e_H$
 be the degree of its multiplier field. The minimum worst-case
 number of adaptive tests for a reference is
 \[
  \left\lceil\log_2\sum_H(q^{k-e_H}-q^{t-e_H})\right\rceil .
 \]
-\end{proposition}
+\end{proposition}\uses{lem:common-direction}
 \begin{proof}
 Within an orbit normalize $T$ to $H$ by scaling all columns with it.
 Write $E$ for the multiplier field of $H$. Possible outputs correspond
@@ -321,11 +324,11 @@ entirely. In each external copy permit just one prescribed helper.
 Different copies can specify different labels. Local helpers are
 unchanged.
 
-\begin{proposition}\label{prop:specified}
+\begin{proposition}[Labelled directions from prescribed helpers]\label{prop:specified}\uses{sec:question, lem:common-direction}
 The restricted bits $\varepsilon=t+1$ for the experiments of
 Lemma~\ref{lem:common-direction} with $m=t+1$ and the last column
 of $M$ all ones determine exactly $\mathsf D$.
-\end{proposition}
+\end{proposition}\uses{lem:common-direction}
 \begin{proof}
 The proof of the lemma applies with the available direction in
 each block in place of $S$. Use a single label $i$ throughout

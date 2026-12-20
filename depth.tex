@@ -1,4 +1,5 @@
 \section{How many containment tests determine the target?}\label{sec:depth}
+\ReaderPartOf{thm:depth}%
 
 Fix a known spanning list \(G=(g_i)_{i\in I}\) of labelled helpers in
 an \(R\)-dimensional space \(V\) over \(F=\mathbb F_q\).
@@ -42,6 +43,7 @@ and for hyperplane questions alone. If \(J_0\) is spanned by coordinate
 functionals of a helper basis, an optimal procedure uses at most \(t\)
 nonzero tags per test for \(q=2\) and at most \(t+1\) otherwise.
 \end{theorem}
+\ReaderPlate{5}%
 
 With no initial information the depth is \((c(q-1)+1)N_t\).
 Each additional independent coordinate saves exactly \(q^j\) tests
@@ -57,6 +59,7 @@ The partial information set changes the blocking requirement in
 exactly \(N_j\) directions.
 
 \subsection{Reading the restrictions}\label{subsec:depth-upper}
+\ReaderPartOf{thm:depth}%
 
 Extend a basis of \(J_0\) to a basis of \(V^*\). Process its elements
 in order, retaining those whose restrictions to \(T\) are independent
@@ -83,6 +86,7 @@ In the binary case with \(i=t\), leave the all-ones tuple for inference.
 Every actual comparison then uses at most \(t\) positions.
 
 \subsection{Neighbours of the surviving subspace}\label{subsec:depth-lower}
+\ReaderPartOf{thm:depth}%
 
 Pass to the dual space. The candidates for \(W=T^\perp\) are the
 \(c\)-spaces disjoint from \(J_0\), where disjoint means intersection
@@ -138,13 +142,13 @@ Summing over directions gives at least
              N_jc(q-1)+(N_t-N_j)(c(q-1)+1)=D_j
 \]
 distinct chosen points, each requiring a negative answer.
-This proves Theorem~\ref{thm:depth}.
+This proves Theorem~\ref{thm:depth}.\proves{thm:depth}\uses{sec:depth, subsec:depth-upper}
 
-\begin{corollary}[Incidence equality]\label{cor:depth-incidence}
+\begin{corollary}[Incidence equality]\label{cor:depth-incidence}\uses{subsec:depth-lower}
 For every admissible \(W\), the minimum number of projective points
 outside \(W\) meeting all other admissible spaces is \(D_j\).
 The minimum is unchanged if only the neighbours must be met.
-\end{corollary}
+\end{corollary}\uses{thm:depth, subsec:depth-lower}
 \begin{proof}
 The lower bound used only neighbours. Applying the point selection
 to the optimal procedure supplies a set meeting every other candidate
@@ -176,10 +180,10 @@ order \(c2^t\).
 
 \subsection{A dimension bound and an empty request}\label{subsec:depth-bounded}
 
-\begin{corollary}\label{cor:depth-bounded}
+\begin{corollary}[Depth for targets of bounded dimension]\label{cor:depth-bounded}\uses{thm:depth}
 Under the weaker promise \(j\le\dim T\le t\le R\), with restriction
 still injective on \(J_0\), the depth is \(D_j\) with \(c=R-t\).
-\end{corollary}
+\end{corollary}\uses{thm:depth, subsec:depth-upper}
 \begin{proof}
 Run the same trials, allowing all possibilities until \(t\) independent
 restrictions are known. If the actual dimension is \(s\), independent

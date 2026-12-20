@@ -1,4 +1,5 @@
 \section{Reconstruction from minimal repairs}\label{sec:reconstruction}
+\ReaderFocus{prop:coefficient-port}%
 
 Write $I_0=\bigcup\mathsf P$. We first recover
 the ranks on $I_0$. We shall do so by exposing each dependence on
@@ -35,7 +36,7 @@ Indeed the two groups use disjoint basis coordinates, and $T$
 uses only coordinates inside. Thus all visible labels are inside,
 since columns from the complement can be discarded from any repair.
 
-\begin{lemma}\label{lem:expose}
+\begin{lemma}[Dependencies as differences of two repairs]\label{lem:expose}
 For $j\notin B$ in the component of $*$ there are two minimal
 repairs $A,A'$ such that $X_{A'}-X_A=R_j f$ for some nonzero
 linear form $f$ on $T$. The space of dependencies supported on
@@ -99,10 +100,10 @@ exactly when it spans every $x_j$ over $F$, by expanding coefficients
 in the second basis. Its port on $I_0$ is connected since the
 minimal repairs cover $I_0$, and scalar extension preserves ranks.
 
-\begin{proposition}\label{prop:visible-circuits}
+\begin{proposition}[Circuits from the full port]\label{prop:visible-circuits}\uses{sec:question, sec:reconstruction}
 The inclusion-minimal nonempty sets $N(U)$ are exactly the circuits
 of the list on $I_0$. Hence $\mathsf P$ determines $r$ on $I_0$.
-\end{proposition}
+\end{proposition}\uses{lem:expose}
 
 \begin{proof}
 A circuit is a minimal dependent set. Every position on a circuit
@@ -125,12 +126,13 @@ sets containing no circuit.
 
 \subsection{Keeping the coefficients}\label{sec:keeping-coefficients}
 
-\begin{proposition}\label{prop:coefficient-port}
+\begin{proposition}[Reconstruction from coefficients of minimal repairs]\label{prop:coefficient-port}\uses{sec:question, sec:reconstruction}
 On the visible restriction the family $(X_A)_{A\in\mathsf P}$,
 up to a common change of target coordinates, is equivalent to
 $\mathsf L$. Allowing also a common invertible diagonal change
 of the helper coordinates gives $\mathsf K$.
-\end{proposition}
+\end{proposition}\uses{lem:expose}
+\ReaderPlate{2}%
 
 \begin{proof}
 Use coordinates in $F^{I_0}$ and let $G_0$ be the restricted list.
@@ -166,11 +168,11 @@ which can be checked directly by comparing ratios at each helper.
 
 \subsection{Two small fields}\label{sec:small-fields}
 
-\begin{proposition}\label{prop:small-fields}
+\begin{proposition}[Determination over fields of two and three elements]\label{prop:small-fields}\uses{sec:question}
 Over $\mathbb F_2$, $\mathsf M$ determines $\mathsf L$.
 Over $\mathbb F_3$, $\mathsf H$ together with $\mathsf M$
 determines $\mathsf K$. Neither assertion requires visibility.
-\end{proposition}
+\end{proposition}\uses{sec:keeping-coefficients}
 
 \begin{proof}
 Choose a basis of a represented list and put its columns in identity

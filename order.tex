@@ -1,4 +1,5 @@
 \section{Information in a repair system}\label{sec:question}
+\ReaderFocus{thm:order}%
 A storage operator knows the public inner and outer codes, the block
 boundaries, the target and the unit price of each helper. There is
 no adversary. The operator can keep a table of the sets that work,
@@ -13,7 +14,7 @@ But the same information can fail to tell us whether those two
 columns together provide even one direction of the requested space.
 The distinction first arises for simultaneous requests.
 
-\subsection{The observations}
+\subsection{The observations}\label{sec:1.1}
 Let $F=\mathbb F_q$ and $L=\mathbb F_{q^k}$. All dimensions and
 spans are over $F$ unless specified. A list $G=(g_i)_{i\in I}$ spans
 $L$. Write $V_A=\langle g_i:i\in A\rangle$. The target $T\le L$ has
@@ -70,7 +71,7 @@ This permits a dependence in an external copy even when $B=0$.
 The table runs over all $p,D$, so the experiments need not occur
 within a single installed code.
 
-\subsection{The implication theorem}
+\subsection{The implication theorem}\label{sec:1.2}
 An arrow means that two designs agreeing on its input agree on its
 output. In a comparison $q,k,t,I,J,P$ and the radius are common.
 A rule is universal at fixed $q,\rho$ if it works for all remaining
@@ -78,7 +79,7 @@ parameters. In particular the rules below need not be complete at
 an individually prescribed dimension. Call a label \emph{visible}
 if it belongs to some member of $\mathsf P$.
 
-\begin{theorem}[Joint determination]\label{thm:order}
+\begin{theorem}[Joint determination]\label{thm:order}\uses{sec:1.1}
 Start with any collection of the nine observations. For each prime
 power $q$ and each integer $\rho\ge2$, the observations it universally
 determines are exactly those obtained by repeatedly applying
@@ -102,7 +103,8 @@ together with these field rules.
 \]
 On the class where every label is visible, add just the rule
 $\mathsf H\longrightarrow\mathsf M$.
-\end{theorem}
+\end{theorem}\uses{ex:axes, prop:small-fields, prop:specified, prop:visible-circuits, prop:radius, prop:joint, sec:separations, sec:omission}
+\ReaderPlate{3}%
 
 \begin{example}[Four axes]\label{ex:axes}
 In dimension four use the coordinate basis once in each part and
@@ -115,6 +117,7 @@ The first two local labels still have rank two, but their span met
 $T$ in a line and now meets it in zero. Its rank after adjoining
 $T$ has changed from three to four.
 \end{example}
+\ReaderPlate{1}%
 
 On visible lists over fields with at least four elements,
 even \emph{all} the rank, intersection, support, price and unlabelled
